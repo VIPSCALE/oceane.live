@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Océane</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    .live-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: black;
+    }
+    .live-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: red;
+      color: white;
+      padding: 6px 14px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 4px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+    .live-timer {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+    .viewers {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 4px 10px;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+
+    /* Barre de connexion */
+    .connection-bar {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 6px;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0.4; }
+    }
+
+    /* Alerte mauvaise connexion */
+    .connection-warning {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 165, 0, 0.9);
+      color: black;
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="live-container">
+    <!-- Image affichée comme "flux live" -->
+    <img src="1.png" alt="Live Océane">
+
+    <!-- Overlays -->
+    <div class="live-badge">🔴 EN DIRECT</div>
+    <div class="live-timer" id="timer">00:00</div>
+    <div class="viewers" id="viewers">👥 8 spectateurs</div>
+
+    <!-- Barre de connexion -->
+    <div class="connection-bar" id="connectionBar">Connexion au flux…</div>
+
+    <!-- Alerte mauvaise connexion -->
+    <div class="connection-warning" id="connectionWarning">⚠️ Connexion instable…</div>
+  </div>
+
+  <script>
+    // Chronomètre du live
+    let seconds = 0;
+    const timerEl = document.getElementById("timer");
+    setInterval(() => {
+      seconds++;
+      const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const sec = String(seconds % 60).padStart(2, "0");
+      timerEl.textContent = `${min}:${sec}`;
+    }, 1000);
+
+    // Compteur spectateurs dynamique
+    let viewers = 8;
+    const viewersEl = document.getElementById("viewers");
+    function randomViewers() {
+      const change = Math.floor(Math.random() * 7) - 2;
+      viewers = Math.max(5, viewers + change);
+      viewersEl.textContent = `👥 ${viewers} spectateurs`;
+    }
+    setInterval(randomViewers, Math.floor(Math.random() * 20000) + 15000);
+
+    // Simuler la connexion au début
+    const connectionBar = document.getElementById("connectionBar");
+    setTimeout(() => {
+      connectionBar.style.display = "none";
+    }, 4000); // disparait après 4 secondes
+
+    // Simuler des alertes de mauvaise connexion
+    const connectionWarning = document.getElementById("connectionWarning");
+    function showWarning() {
+      connectionWarning.style.display = "block";
+      setTimeout(() => {
+        connectionWarning.style.display = "none";
+      }, 3000);
+    }
+    setInterval(() => {
+      if (Math.random() < 0.4) { // 40% de chances d'apparition
+        showWarning();
+      }
+    }, 10000); // toutes les 10 secondes possibilité d'alerte
+  </script>
+</body>
+</html>
